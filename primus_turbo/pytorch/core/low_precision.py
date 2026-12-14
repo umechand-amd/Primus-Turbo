@@ -81,6 +81,21 @@ def check_mxfp8_support() -> Tuple[bool, str]:
     )
 
 
+def check_mxfp6_support(device: Optional[torch.device] = None) -> Tuple[bool, str]:
+    """Return whether MXFP6 (``gemm_fp6``) can run on ``device`` (default: the current device), and why not.
+
+    Beyond the gfx950 check of ``check_mxfp4_support`` / ``check_mxfp8_support``, this also needs the
+    MXFP6 packer in the extension and an aiter with the A6W6 GEMM, so it takes the device an operand
+    lives on. Never raises: a missing aiter or packer is an answer.
+    """
+    # Imported when called: the MXFP6 module imports this one.
+    from primus_turbo.pytorch.kernels.quantization.quantization_fp6_impl import (
+        check_mxfp6_support as _check_mxfp6_support,
+    )
+
+    return _check_mxfp6_support(device)
+
+
 ###################################################
 
 try:
